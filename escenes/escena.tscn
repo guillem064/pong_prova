@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://dy3yr0ww260aj"]
+
+[ext_resource type="Texture2D" uid="uid://nfi4hwsrfln3" path="res://assets/13954_1baguetteclsica250g37uds250g_Galeria.png" id="1_isopv"]
+[ext_resource type="Script" uid="uid://wndf6yxvj1p8" path="res://escenes/jugador_1.gd" id="1_r8isy"]
+[ext_resource type="Script" uid="uid://cqiemc8wdgvog" path="res://escenes/pilota.gd" id="2_r8isy"]
+[ext_resource type="Texture2D" uid="uid://cw0er65s2ty1p" path="res://assets/pngtree-football-or-soccer-ball-on-transparent-background-png-image_20051333.png" id="3_qe6hi"]
+[ext_resource type="Script" uid="uid://c7phtxfaugrnu" path="res://escenes/jugador_2.gd" id="5_qe6hi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bds6s"]
+size = Vector2(48.5, 287.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e6hgh"]
+radius = 52.17279
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jnild"]
+size = Vector2(38, 307)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_tg4f0"]
+b = Vector2(1150, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_qof46"]
+b = Vector2(0, 650)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_f3swt"]
+a = Vector2(1150, 0)
+b = Vector2(1150, 650)
+
+[node name="escena" type="Node2D" unique_id=1421314391]
+
+[node name="jugador1" type="Node2D" parent="." unique_id=1416802946]
+position = Vector2(30, 331)
+script = ExtResource("1_r8isy")
+
+[node name="Sprite2D" type="Sprite2D" parent="jugador1" unique_id=1559404711]
+position = Vector2(-1, -0.9999695)
+rotation = 1.8325957
+scale = Vector2(0.25000003, 0.26843134)
+texture = ExtResource("1_isopv")
+
+[node name="areajugador1" type="Area2D" parent="jugador1" unique_id=1550816271]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jugador1/areajugador1" unique_id=775931865]
+position = Vector2(2.75, 0.25)
+shape = SubResource("RectangleShape2D_bds6s")
+
+[node name="Button" type="Button" parent="jugador1" unique_id=1078632725]
+offset_left = -16.0
+offset_top = -138.0
+offset_right = 32.0
+offset_bottom = 148.0
+
+[node name="pilota" type="Node2D" parent="." unique_id=1763058734]
+position = Vector2(620, 331)
+script = ExtResource("2_r8isy")
+
+[node name="Sprite2D" type="Sprite2D" parent="pilota" unique_id=1210689459]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_qe6hi")
+
+[node name="areapilota" type="Area2D" parent="pilota" unique_id=2114247125]
+
+[node name="collisiopilota" type="CollisionShape2D" parent="pilota/areapilota" unique_id=192943282]
+shape = SubResource("CircleShape2D_e6hgh")
+
+[node name="jugador2" type="Node2D" parent="." unique_id=896508338]
+position = Vector2(1120, 331)
+script = ExtResource("5_qe6hi")
+
+[node name="Sprite2D" type="Sprite2D" parent="jugador2" unique_id=1079882882]
+rotation = -1.3089969
+scale = Vector2(0.268, 0.268)
+texture = ExtResource("1_isopv")
+
+[node name="areajugador2" type="Area2D" parent="jugador2" unique_id=1482226528]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jugador2/areajugador2" unique_id=1771700748]
+position = Vector2(-9, -6.5)
+shape = SubResource("RectangleShape2D_jnild")
+
+[node name="Button" type="Button" parent="jugador2" unique_id=230618338]
+offset_left = -27.0
+offset_top = -152.0
+offset_right = 8.0
+offset_bottom = 148.0
+
+[node name="dalt" type="Area2D" parent="." unique_id=1176563950]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dalt" unique_id=1870459954]
+shape = SubResource("SegmentShape2D_tg4f0")
+
+[node name="baix" type="Area2D" parent="." unique_id=1724755594]
+position = Vector2(0, 650)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="baix" unique_id=516081303]
+position = Vector2(0, 650)
+shape = SubResource("SegmentShape2D_tg4f0")
+
+[node name="esquerra" type="Area2D" parent="." unique_id=1016026449]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="esquerra" unique_id=1983403441]
+shape = SubResource("SegmentShape2D_qof46")
+
+[node name="dreta" type="Area2D" parent="." unique_id=1760237832]
+position = Vector2(1150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dreta" unique_id=693074030]
+shape = SubResource("SegmentShape2D_f3swt")
+
+[connection signal="area_entered" from="jugador1/areajugador1" to="pilota" method="_on_areajugador_1_area_entered"]
+[connection signal="button_down" from="jugador1/Button" to="jugador1" method="_on_button_button_down"]
+[connection signal="button_up" from="jugador1/Button" to="jugador1" method="_on_button_button_up"]
+[connection signal="area_entered" from="jugador2/areajugador2" to="pilota" method="_on_areajugador_2_area_entered"]
+[connection signal="button_down" from="jugador2/Button" to="jugador2" method="_on_button_button_down"]
+[connection signal="button_up" from="jugador2/Button" to="jugador2" method="_on_button_button_up"]
